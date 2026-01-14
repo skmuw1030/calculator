@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <script src="https://code.jquery.com/jquery-3.2.1.js" integrity="sha256-DZAnKJ/6XZ9si04Hgrsxu/8s717jcIzLy3oi35EouyE=" crossorigin="anonymous"></script>  
+    <link rel="stylesheet" href="style.css">
+    <title>calculator</title>
+  </head>
+
+  <body>
+    <div class="wrapper">
+    <div class="container">
+      <div class="calculator-display"> <!--inputタグは制約が多そうだからdivタグ作る-->
+        <input type="text" id="display" class="display-input" disabled value="0">
+      </div>
+      <table class="calculator-buttons"> <!--tableの直下にdivは置けない。勝手にDOMを修正して表示はされるものの、cssでレイアウトを正確に行いたい場合はうまくいかなくなる。-->
+        <tr>
+          <td><button id="button7" type="button" onclick="number7()">7</button></td>
+          <td><button id="button8" type="button" onclick="number8()">8</button></td>
+          <td><button id="button9" type="button" onclick="number9()" >9</button></td>
+          <td><button id="button+" type="button" onclick="operatorPlus()">+</button></td>
+        </tr>
+        <tr>
+          <td><button id="button4" type="button" onclick="number4()">4</button></td>
+          <td><button id="button5" type="button" onclick="number5()">5</button></td>
+          <td><button id="button6" type="button" onclick="number6()">6</button></td>
+          <td><button id="button-" type="button" onclick="operatorMinus()">-</button></td>
+        </tr>
+        <tr>
+          <td><button id="button1" type="button" onclick="number1()">1</button></td>
+          <td><button id="button2" type="button" onclick="number2()">2</button></td>
+          <td><button id="button3" type="button" onclick="number3()">3</button></td>
+          <td><button id="button*" type="button" onclick="operatorAsterisk()">*</button></td>
+        </tr>
+        <tr>
+          <td><button id="button0" type="button" onclick="number0()">0</button></td>
+          <td><button id="button00" type="button" onclick="number00()">00</button></td>
+          <td><button id="button." type="button" onclick="decimalPoint()">.</button></td>
+          <td><button id="button/" type="button" onclick="operatorSlash()">/</button></td>
+        </tr>
+        <tr>
+          <td colspan="2"><button id="buttonAC" type="button" onclick="reset()">AC</button></td> <!--水平方向に何列分か使いたい時はcolspan-->
+          <td colspan="2"><button id="button=" type="button" onclick="equal()">=</button></td>
+        </tr>
+      </table>
+    </div> 
+    </div>
+    <script src="index.js"></script>
+  </body>
+</html>

@@ -1,0 +1,86 @@
+body {
+    margin:0;
+    background-color:#F7F3EF;
+}
+
+.wrapper {
+    min-height: 100vh; /*100vhとは画面の高さ100%。vh=viewport height。最低でも画面いっぱいの高さという意味。
+    これを設定することでalign-items:center;が上に半分、下に半分と自動で分けてくれる*/
+    display:flex; 
+    justify-content:center;
+    align-items:center;
+} /*画面全体の配置を中央にしたくてwrapperを設けた。containerにdisplayタグをつけると、電卓そのものの配置が中央になっただけ。（ディスプレイとボタンの位置関係が整っただけだった）*/
+
+.container {
+    width:100%; /*300pxより小さいデバイスでは画面分だけ広がってくれる。width320pxと設定すると240pxなどで横にスライドしないといけなくなる。でもこの設定はなくてもデバイスに沿ってmax300だけど、デバイスに合わせて最大に広がる。*/
+    max-width:300px; /*一番使ってもらいたいサイズを優先に考える。スマホは３２０px。レスポンシブ対応を意識する。*/
+    text-align:center;
+    background-color:#FFFFFF;
+    padding:20px 10px; /*電卓のふちに余白が欲しかった*/
+    border-radius:5px;
+
+}
+
+.calculator-display { /*ディスプレイそのものを整える*/
+    width:100%;
+    border-radius:5px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    background-color:#F4EFEA;
+    margin-bottom:20px;
+    margin-top:20px;
+
+}
+
+.display-input { /*数字など中身を整えていく*/
+    width:100%;
+    height:45px; /*line-heightと同じサイズにすると垂直方向に中央に要素が整う。２行以上のテキストでは無理なので注意*/
+    border:none;
+    line-height:45px;
+    padding:0 16px;
+    box-sizing:border-box; /*paddingを内側に押し込む。数字がはみ出ないようにする。*/
+    background-color:rgba(0,0,0,0);/*これを設定しないとdisplay-inputのデフォルト背景色が上に乗っかってしまう*/
+    text-align:right;
+    color:#111827;
+    font-size:35px;
+    font-weight:500;
+
+}
+
+.calculator-buttons {
+    color:#4B3A2F;
+    box-sizing:border-box; /*テーブル専用プロパティ*/
+    table-layout: fixed; /*テーブル専用のプロパティ*/
+    border-collapse: collapse;
+    width:100%;
+}
+
+.calculator-buttons td {
+    width:25%;
+}
+
+button {
+    box-sizing:border-box;
+    width:80%;
+    height:50px;
+    border-radius:5px;
+    font-size:20px;
+    border:none;
+    margin-bottom:10px;
+    background-color: #EDE4DA;
+    cursor:pointer;
+    transition:background-color 0.2s,transform 0.1s;  
+}
+
+button:hover {
+    background-color:#E3D6CB;
+}
+
+button:active {
+    transform:scale(0.96);
+}
+
+
+table tr:last-child td:last-child button {
+  background-color: #D98FA6;
+  color: #FFFFFF;
+}
